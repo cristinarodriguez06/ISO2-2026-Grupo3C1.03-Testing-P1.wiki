@@ -2,91 +2,118 @@
 
 ## 1. Introducción
 
-Durante el desarrollo del proyecto se han utilizado herramientas de inteligencia artificial como apoyo a determinadas tareas técnicas y de documentación.
+Durante el proyecto se han utilizado herramientas de inteligencia artificial como apoyo a la comprensión de conceptos, la gestión de la configuración, la verificación de pruebas y la elaboración de documentación técnica.
 
-Las propuestas generadas durante la integración de las pruebas se han contrastado con los materiales docentes y los resultados de ejecución.
+Las propuestas obtenidas se han contrastado con el enunciado de la asignatura, los materiales docentes y los resultados reales de ejecución.
 
-## 2. Herramientas utilizadas
+## 2. Herramientas utilizadas durante la integración
 
-| Herramienta | Modelo | Cuantización |
-|---|---|---|
-| ChatGPT | GPT-6.2 de OpenAI | No disponible para el usuario |
+| Característica | Descripción |
+|---|---|
+| Herramienta | ChatGPT |
+| Desarrollador | OpenAI |
+| Modelo | GPT-6.2 |
+| Modalidad de acceso | ChatGPT mediante interfaz web |
+| Cuantización | Información no disponible para el usuario |
 
-Pendiente de incorporar las herramientas y modelos utilizados por las demás parejas durante sus respectivas fases.
+## 3. Finalidades del uso de inteligencia artificial
 
-## 3. Aplicación de la inteligencia artificial
+### 3.1. Gestión de la configuración
 
-### 3.1. Implementación del programa
+Se ha utilizado ChatGPT como herramienta de asistencia para comprender y aplicar los conceptos relacionados con:
 
-Pendiente de completar por la pareja responsable de esta fase.
+- Gestión de ramas locales y remotas.
+- Estrategia Git Flow.
+- Creación y organización de commits.
+- Integración de cambios mediante Pull Requests.
+- Gestión de etiquetas y releases.
+- Sincronización de las ramas main y develop.
 
-### 3.2. Diseño teórico de casos de prueba
+### 3.2. Configuración de Maven
 
-Pendiente de completar por la pareja responsable del diseño teórico.
+La inteligencia artificial ha asistido en la revisión y modificación del fichero pom.xml.
 
-### 3.3. Elaboración de las pruebas JUnit
+En particular, se ha utilizado para comprender:
 
-Pendiente de completar por las responsables de la elaboración de las pruebas.
+- Las dependencias de JUnit.
+- La ejecución de pruebas mediante Surefire.
+- La generación de informes mediante JaCoCo.
+- La configuración de los objetivos prepare-agent, report y check.
+- El establecimiento de los límites mínimos de cobertura.
+- El funcionamiento del parámetro haltOnFailure.
 
-### 3.4. Configuración de Maven
+### 3.3. Ejecución y análisis de las pruebas
 
-Se ha utilizado ChatGPT para revisar la configuración existente del proyecto y comprender el funcionamiento de JUnit, Surefire y JaCoCo.
+Se ha utilizado ChatGPT para interpretar la salida obtenida mediante Maven y comprender los informes generados.
 
-La herramienta ha asistido en la configuración de los límites mínimos de cobertura de líneas y ramas, así como en la interpretación de haltOnFailure.
+La herramienta ha ayudado a distinguir entre pruebas superadas, fallos, errores, cobertura de instrucciones, cobertura de líneas y cobertura de ramas.
 
-### 3.5. Gestión de la configuración
+Los resultados publicados proceden de ejecuciones reales del proyecto.
 
-Se ha utilizado ChatGPT como apoyo para:
+### 3.4. Documentación
 
-- Comprender el funcionamiento de las ramas locales y remotas.
-- Revisar la estrategia de ramificación.
-- Organizar los commits.
-- Preparar los Pull Requests.
-- Gestionar la publicación de releases.
-- Comprobar el estado de integración de las ramas.
+Se ha utilizado inteligencia artificial para organizar y redactar las páginas de la wiki.
 
-### 3.6. Ejecución y análisis de las pruebas
+Para ello se han consultado:
 
-La herramienta ha asistido en la interpretación de la salida de Maven y de los informes generados mediante Surefire y JaCoCo.
+- El código fuente del repositorio.
+- Las clases de prueba JUnit.
+- El fichero pom.xml.
+- Los informes Surefire y JaCoCo.
+- El enunciado del segundo trabajo de teoría.
+- Los materiales docentes de la asignatura.
 
-Los resultados documentados proceden de ejecuciones reales realizadas en el ordenador de una integrante del equipo.
+### 3.5. Protección de información personal
 
-### 3.7. Documentación
+La herramienta ha asistido en la identificación y eliminación de propiedades del entorno local presentes en las copias de los informes XML de Surefire destinadas al repositorio público.
 
-Se ha utilizado inteligencia artificial para organizar y redactar la documentación del proyecto, utilizando como referencia el código fuente, los informes obtenidos y el enunciado de la asignatura.
+Se han conservado los resultados de las pruebas sin modificar sus valores.
 
 ## 4. Ejemplos representativos de instrucciones
 
-- Explicar la configuración de JaCoCo y justificar los límites de cobertura utilizados.
-- Comparar la configuración de Maven con los apuntes de la asignatura y los otros proyectos del grupo.
-- Interpretar los resultados de Maven Surefire y JaCoCo.
-- Explicar cómo integrar las pruebas mediante una rama hotfix.
-- Revisar los requisitos de documentación establecidos en el enunciado.
-- Preparar el contenido de la wiki utilizando los resultados reales del proyecto.
+### Gestión de la configuración
+
+Explicar cómo incorporar las pruebas mediante una rama hotfix, integrarlas en main, publicar una release y sincronizar posteriormente develop.
+
+### Configuración de Maven
+
+Revisar el fichero pom.xml y justificar la configuración de Surefire y JaCoCo conforme a los materiales docentes.
+
+### Análisis de cobertura
+
+Interpretar los resultados de los informes y comprobar si se cumplen los requisitos mínimos de cobertura.
+
+### Documentación
+
+Preparar la wiki del proyecto utilizando información real del código fuente, las pruebas ejecutadas y los informes generados.
 
 ## 5. Validación humana
 
-La validación de las propuestas realizadas por la inteligencia artificial se ha efectuado mediante:
+Las propuestas realizadas por la inteligencia artificial se han comprobado mediante:
 
-- Consulta del enunciado y de los materiales docentes.
-- Revisión de la configuración del proyecto.
-- Ejecución real de Maven.
-- Comprobación de los resultados de las pruebas.
+- Revisión del enunciado y de los apuntes.
+- Comprobación de los cambios en el fichero pom.xml.
+- Ejecución local de Maven.
+- Revisión de los resultados de las pruebas.
 - Consulta de los informes de cobertura.
-- Revisión y aprobación de Pull Requests por otra integrante del equipo.
+- Revisión y aprobación independiente de los Pull Requests.
+
+La ejecución de las pruebas ha permitido confirmar que la configuración propuesta funciona correctamente.
 
 ## 6. Limitaciones identificadas
 
-La inteligencia artificial puede proponer configuraciones o decisiones que no sean estrictamente necesarias para cumplir el enunciado.
+La inteligencia artificial puede proponer configuraciones adicionales que no sean estrictamente necesarias según el enunciado.
 
-Por este motivo, se han contrastado sus propuestas con los materiales docentes y las indicaciones proporcionadas por la profesora.
+Por ello, se han contrastado las recomendaciones con los materiales docentes y las indicaciones proporcionadas por la profesora.
 
-La cuantización del modelo de ChatGPT no se encuentra disponible para el usuario, por lo que no se ha supuesto ni inventado este dato.
+La cuantización del modelo utilizado no se encuentra disponible para el usuario.
+
+Esta declaración describe el uso de inteligencia artificial durante la integración, verificación y documentación del P1. El uso realizado durante las demás fases deberá declararse conforme a las herramientas efectivamente utilizadas por sus responsables.
 
 ## 7. Conclusiones
 
-La inteligencia artificial se ha utilizado como herramienta de asistencia y apoyo a la comprensión de las tareas técnicas.
+La inteligencia artificial ha facilitado la comprensión y realización de determinadas tareas técnicas.
 
-Los resultados de testing se han obtenido mediante ejecuciones reales y no mediante estimaciones generadas por inteligencia artificial.
+Sin embargo, la validez de los resultados se ha comprobado mediante la ejecución real del proyecto y la revisión de los cambios por las integrantes del equipo.
 
 [[Home]]
