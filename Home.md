@@ -37,13 +37,13 @@ Además, la aplicación comprueba la validez de los datos introducidos y gestion
 | Fase | Integrantes | Usuarios de GitHub |
 |---|---|---|
 | Implementación del programa | Lucía Villoldo Jiménez y Celia Zarcero de la Morena | LuciaVilloldo y celiazarcero |
-| Diseño teórico de casos de prueba | Pendiente de completar | Pendiente de completar |
-| Elaboración de pruebas JUnit | Pendiente de completar | Pendiente de completar |
+| Diseño teórico de casos de prueba | Cristina Rodríguez Sánchez-Gil y Ana Navamuel Hazas | cristinarodriguez06 y Ana-NH |
+| Elaboración de pruebas JUnit | María Ramos Campaya y Adriana Rodríguez Delgado | Maria-2506 y adrianarodriguez22 |
 
 ### Integración y verificación de las pruebas
 
-- María Ramos Campaya (Maria-2506): integración de los archivos recibidos, configuración final de Maven, ejecución de las pruebas, generación de informes, commits, Pull Requests y publicación de la release v1.0.1.
-- Adriana Rodríguez Delgado (adrianarodriguez22): revisión y aprobación de los Pull Requests.
+- María Ramos Campaya (Maria-2506): configuración de Maven, Surefire y JaCoCo, ejecución y validación de las pruebas JUnit, análisis de la cobertura, generación de informes y evidencias, gestión de commits, Pull Requests y publicación de la release v1.0.1.
+- Adriana Rodríguez Delgado (adrianarodriguez22): revisión de los cambios, aprobación de los Pull Requests e integración de las pruebas en las ramas main y develop.
 
 ## 5. Índice de contenidos
 
