@@ -2,83 +2,173 @@
 
 ## 1. Introducción
 
-El diseño de casos de prueba se ha realizado a partir de la implementación de la calculadora de aparcamiento y de las reglas de negocio establecidas en el enunciado.
+El diseño de casos de prueba se fundamenta en las técnicas estudiadas en el Tema 4 de Ingeniería del Software II.
 
-Se han aplicado técnicas de caja negra y caja blanca con el objetivo de detectar el mayor número posible de errores con un conjunto razonado de pruebas.
+Se han aplicado técnicas de caja negra y caja blanca con el objetivo de comprobar el comportamiento funcional de la calculadora de aparcamiento y la estructura interna del método encargado de calcular el precio.
 
-## 2. Identificación de las unidades de prueba
+## 2. Pseudocódigo del programa
 
-La principal unidad de prueba es el método:
+El método de cálculo realiza las siguientes operaciones:
 
-`CalculadoraAparcamiento.calcularPrecio(entrada, salida)`
+1. Comprueba que las fechas de entrada y salida no sean nulas.
+2. Comprueba que la salida no sea anterior a la entrada.
+3. Calcula la duración de la estancia en minutos completos.
+4. Descuenta los primeros 30 minutos gratuitos.
+5. Calcula los bloques diarios facturables y los minutos restantes.
+6. Aplica la tarifa por minuto y el máximo diario.
+7. Devuelve el importe total expresado en euros.
 
-También se han considerado pruebas complementarias de la aplicación y de la interfaz de consola.
+## 3. Identificación de las unidades de prueba
 
-## 3. Variables de prueba
+| Unidad de prueba | Finalidad |
+|---|---|
+| CalculadoraAparcamiento.calcularPrecio | Validación de fechas y cálculo del importe |
+| Consola.leerFecha | Lectura y validación de fechas |
+| Consola.mostrar | Presentación de mensajes |
+| App.main | Coordinación de la aplicación y gestión de excepciones |
+
+La unidad principal de prueba es el método calcularPrecio, debido a que contiene la lógica de negocio.
+
+## 4. Identificación de las variables
 
 | Variable | Tipo | Descripción |
 |---|---|---|
 | entrada | LocalDateTime | Fecha y hora de entrada |
 | salida | LocalDateTime | Fecha y hora de salida |
-| precio | double | Resultado esperado |
+| minutos | long | Duración de la estancia |
+| minutosFacturables | long | Minutos después del período gratuito |
+| dias | long | Bloques diarios facturables |
+| resto | long | Minutos restantes |
+| centimos | long | Importe calculado en céntimos |
+| Resultado | double | Precio final en euros |
 
-La duración de la estancia se obtiene a partir de las fechas de entrada y salida.
+Las variables de entrada utilizadas para generar las combinaciones son entrada y salida. Las demás se calculan internamente.
 
-## 4. Técnicas de diseño utilizadas
+## 5. Identificación de valores de prueba
 
-### 4.1. Clases de equivalencia
+### 5.1. Clases de equivalencia
 
-Se consideran situaciones válidas e inválidas, incluyendo fechas nulas, salidas anteriores a la entrada, estancias gratuitas, estancias facturables y estancias que alcanzan el máximo diario.
+Se han considerado situaciones válidas e inválidas:
 
-### 4.2. Valores límite
+- Fechas nulas.
+- Salida anterior a la entrada.
+- Estancias gratuitas.
+- Estancias facturables que no alcanzan el máximo diario.
+- Estancias que alcanzan el máximo diario.
+- Estancias que abarcan varios bloques diarios.
 
-Se comprueban valores próximos a los cambios de comportamiento, especialmente los 30 minutos gratuitos, el momento en que se alcanza el máximo diario y los límites entre bloques diarios facturables.
+### 5.2. Valores límite
 
-### 4.3. Conjetura de errores
+Se han seleccionado valores próximos a los cambios de comportamiento de las reglas de negocio.
 
-Se consideran situaciones especiales como fechas nulas, años bisiestos, fechas inexistentes, diferencias inferiores a un minuto y estancias de larga duración.
+Entre ellos se encuentran:
 
-### 4.4. Each Use
+- 29, 30 y 31 minutos de estancia.
+- 429, 430 y 431 minutos de estancia.
+- Límites entre bloques diarios facturables.
+- Entrada y salida en el mismo instante.
+- Salida inmediatamente anterior a la entrada.
 
-Se seleccionan casos que permiten utilizar los valores de prueba identificados.
+### 5.3. Conjetura de errores
 
-### 4.5. N-wise y Pairwise
+Se han considerado situaciones susceptibles de provocar errores:
 
-Se estudian las combinaciones entre los valores de entrada y salida.
+- Parámetros nulos.
+- Fechas inexistentes.
+- Años bisiestos.
+- Diferencias inferiores a un minuto.
+- Estancias de larga duración.
+- Formatos de fecha incorrectos.
 
-Al existir dos parámetros de entrada, la combinación de todos sus pares coincide con la combinación completa de los valores seleccionados.
+## 6. Número máximo de combinaciones
 
-### 4.6. Cobertura de decisiones
+Se han seleccionado tres valores para la fecha de entrada y 34 valores para la fecha de salida.
 
-Se diseñan pruebas que permitan comprobar los resultados verdaderos y falsos de las decisiones del método.
+Por tanto, el número máximo de combinaciones de los valores seleccionados es:
 
-### 4.7. Cobertura MC/DC
+3 × 34 = 102 casos de prueba.
 
-Se analiza la influencia independiente de las condiciones que intervienen en las decisiones del programa.
+## 7. Técnica Each Use
 
-## 5. Casos implementados en el laboratorio
+Se han seleccionado 34 casos de prueba que permiten utilizar al menos una vez todos los valores identificados para los parámetros de entrada.
 
-| Técnica | Pruebas ejecutadas |
-|---|---:|
-| Each Use | 34 |
-| Pairwise | 102 |
-| Cobertura de decisiones | 3 |
-| MC/DC | 4 |
-| Total de pruebas de la calculadora | 143 |
+Se consigue cubrir los 37 valores seleccionados sin necesidad de ejecutar inicialmente todas las combinaciones posibles.
 
-Adicionalmente, se han ejecutado 9 pruebas relacionadas con la aplicación y la consola.
+Respecto a las 102 combinaciones completas, esta técnica supone una reducción del 66,67 % en el número de casos.
 
-## 6. Documentación del trabajo teórico
+## 8. Técnica Pairwise
 
-El documento teórico recoge la resolución de los diez apartados solicitados en el enunciado.
+La técnica Pairwise garantiza que todos los pares de valores correspondientes a dos parámetros diferentes aparezcan al menos una vez.
 
-- **Documento PDF:** pendiente de incorporar el enlace definitivo.
-- **Fichero CSV complementario:** pendiente de incorporar el enlace definitivo.
+Como el método únicamente recibe dos parámetros de entrada, Pairwise coincide con todas las combinaciones de los valores seleccionados.
 
-## 7. Conclusiones
+Se han obtenido 102 casos de prueba, que representan el 100 % de los pares posibles dentro del conjunto de valores elegido.
 
-La utilización conjunta de diferentes técnicas permite comprobar tanto el comportamiento funcional del programa como su estructura interna.
+## 9. Cobertura de decisiones
 
-La cobertura real obtenida mediante la ejecución de las pruebas se documenta en la página [[Resultados del testing]].
+Se han identificado dos decisiones explícitas en el método:
+
+- D1: entrada nula o salida nula.
+- D2: salida anterior a la entrada.
+
+Mediante tres casos de prueba se comprueban los resultados verdaderos y falsos de ambas decisiones.
+
+La cobertura teórica de decisiones obtenida es del 100 %.
+
+## 10. Cobertura MC/DC
+
+Se han identificado tres condiciones:
+
+- A: la fecha de entrada es nula.
+- B: la fecha de salida es nula.
+- C: la salida es anterior a la entrada.
+
+Se han seleccionado cuatro casos de prueba destinados a demostrar la influencia independiente de cada condición sobre su decisión correspondiente.
+
+La cobertura MC/DC teórica del diseño es del 100 % de las condiciones identificadas.
+
+## 11. Comparación de las técnicas
+
+| Técnica | Número de casos | Cobertura teórica |
+|---|---:|---|
+| N-wise | 102 | Todas las combinaciones seleccionadas |
+| Each Use | 34 | 100 % de los valores seleccionados |
+| Pairwise | 102 | 100 % de los pares seleccionados |
+| Decisiones | 3 | 100 % de los resultados de decisiones |
+| MC/DC | 4 | 100 % de las condiciones identificadas |
+
+Las técnicas N-wise y Pairwise coinciden en este problema debido a la existencia de únicamente dos parámetros de entrada.
+
+Los conjuntos de pruebas pueden compartir casos, ya que cada técnica persigue un objetivo de cobertura diferente.
+
+## 12. Trazabilidad de las pruebas
+
+| Técnica | Clase JUnit | Pruebas ejecutadas |
+|---|---|---:|
+| Each Use | CalculadoraAparcamientoEachUseTest | 34 |
+| Pairwise | CalculadoraAparcamientoPairwiseTest | 102 |
+| Decisiones | CalculadoraAparcamientoDecisionesTest | 3 |
+| MC/DC | CalculadoraAparcamientoMCDCTest | 4 |
+| Pruebas complementarias | AppTest | 3 |
+| Pruebas complementarias | ConsolaTest | 6 |
+| Total | | 152 |
+
+## 13. Documentación del diseño definitivo
+
+La memoria del trabajo teórico contiene los diez apartados solicitados en el enunciado, junto con las tablas de casos de prueba, las combinaciones Pairwise, el análisis de decisiones, MC/DC y las conclusiones.
+
+El código de las pruebas implementadas se encuentra disponible en:
+
+[Código fuente de las pruebas JUnit](https://github.com/cristinarodriguez06/ISO2-2026-Grupo3C1.03-Testing-P1/tree/main/src/test/java/iso2/testing/p1)
+
+Los resultados de ejecución y cobertura pueden consultarse en la página [[Resultados del testing]].
+
+## 14. Conclusiones
+
+La utilización conjunta de técnicas de caja negra y caja blanca permite comprobar tanto el comportamiento funcional del programa como su estructura interna.
+
+La separación entre la lógica de negocio y la presentación facilita el diseño y la implementación de las pruebas.
+
+La cobertura teórica del diseño debe distinguirse de la cobertura real de código obtenida mediante JaCoCo.
 
 [[Home]]
